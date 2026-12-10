@@ -1,7 +1,9 @@
 {
   "name": "3X-UI AutoStart",
-  "postStartCommand": "pgrep -f '/usr/local/x-ui/x-ui' > /dev/null || nohup /usr/local/x-ui/x-ui > /var/log/x-ui.log 2>&1 &",
-  "forwardPorts":,
+  "postStartCommand": "pgrep -f \"/usr/local/x-ui/x-ui\" > /dev/null || nohup /usr/local/x-ui/x-ui > /var/log/x-ui.log 2>&1 &",
+  "forwardPorts": [
+    2025
+  ],
   "portsAttributes": {
     "2025": {
       "label": "3X-UI Panel",
