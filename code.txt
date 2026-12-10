@@ -1,0 +1,13 @@
+mkdir -p /workspaces/linein/.xray
+cp -n /usr/local/bin/xray /workspaces/linein/.xray/xray 2>/dev/null
+cp -n /usr/local/etc/xray/config.json /workspaces/linein/.xray/config.json 2>/dev/null
+cp -n /usr/local/bin/xray_panel.py /workspaces/linein/.xray/xray_panel.py 2>/dev/null
+
+pkill -9 -f "xray" 2>/dev/null
+pkill -9 -f "xray_panel.py" 2>/dev/null
+
+nohup /workspaces/linein/.xray/xray run -c /workspaces/linein/.xray/config.json > /var/log/xray.log 2>&1 &
+nohup python3 /workspaces/linein/.xray/xray_panel.py > /var/log/panel.log 2>&1 &
+sleep 2
+
+ps aux | grep xray
