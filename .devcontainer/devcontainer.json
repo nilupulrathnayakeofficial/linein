@@ -1,12 +1,19 @@
 {
-  "name": "3X-UI AutoStart",
-  "postStartCommand": "pgrep -f \"/usr/local/x-ui/x-ui\" > /dev/null || nohup /usr/local/x-ui/x-ui > /var/log/x-ui.log 2>&1 &",
+  "name": "Xray + Monitor AutoStart",
+  "postStartCommand": "(pgrep -f \"xray run\" > /dev/null || nohup /usr/local/bin/xray run -c /usr/local/etc/xray/config.json > /var/log/xray.log 2>&1 &) && (pgrep -f \"xray_panel.py\" > /dev/null || nohup python3 /usr/local/bin/xray_panel.py > /var/log/panel.log 2>&1 &)",
   "forwardPorts": [
-    2025
+    8080,
+    8081
   ],
   "portsAttributes": {
-    "2025": {
-      "label": "3X-UI Panel",
+    "8080": {
+      "label": "Xray VLESS WS",
+      "visibility": "public",
+      "onAutoForward": "notify"
+    },
+    "8081": {
+      "label": "Xray Usage Panel",
+      "visibility": "public",
       "onAutoForward": "notify"
     }
   }
