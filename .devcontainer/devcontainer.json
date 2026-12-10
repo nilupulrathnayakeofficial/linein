@@ -1,6 +1,6 @@
 {
   "name": "Xray + Monitor AutoStart",
-  "postStartCommand": "(pgrep -f \"xray run\" > /dev/null || nohup /usr/local/bin/xray run -c /usr/local/etc/xray/config.json > /var/log/xray.log 2>&1 &) && (pgrep -f \"xray_panel.py\" > /dev/null || nohup python3 /usr/local/bin/xray_panel.py > /var/log/panel.log 2>&1 &)",
+  "postStartCommand": "(pgrep -f \"xray run\" > /dev/null || nohup /workspaces/linein/.xray/xray run -c /workspaces/linein/.xray/config.json > /tmp/xray.log 2>&1 &) && (pgrep -f \"xray_panel.py\" > /dev/null || nohup python3 /workspaces/linein/.xray/xray_panel.py > /tmp/panel.log 2>&1 &) && sleep 5 && gh codespace ports visibility 8080:public 8081:public -c $CODESPACE_NAME",
   "forwardPorts": [
     8080,
     8081
